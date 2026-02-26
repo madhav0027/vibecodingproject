@@ -1,0 +1,74 @@
+/* Page Container */
+.pharmacy-page {
+  padding: 30px;
+  background-color: #f4f6f9;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.pharmacy-page h1 {
+  font-size: 26px;
+  margin-bottom: 5px;
+  color: #2c3e50;
+}
+
+.pharmacy-page p {
+  color: #777;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+/* Grid Layout */
+.pharmacy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Card Style */
+.pharmacy-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s ease;
+}
+
+.pharmacy-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.pharmacy-card h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+/* Status badges */
+.status {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+}
+
+.status.in-stock {
+  background-color: #4caf50;
+}
+
+.status.limited-stock {
+  background-color: #ff9800;
+}
+
+.status.delivery-available {
+  background-color: #2196f3;
+}
+
+.status.out-of-stock {
+  background-color: #f44336;
+}

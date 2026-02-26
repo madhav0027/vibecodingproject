@@ -1,23 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
+import AppRoutes from "./routes";
+import Navbar from "./layout/Navbar";
+import Sidebar from "./layout/Sidebar";
 
 function App() {
+  const [user, setUser] = useState(null);
+
+  // Load user from localStorage on app start
+  useEffect(() => {
+    const storedUser = localStorage.getItem("mediSysUser");
+    if (storedUser) setUser(JSON.parse(storedUser));
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ display: "flex" }}>
+      {user && <Sidebar />}
+      <div style={{ flex: 1 }}>
+        {user && <Navbar user={user} setUser={setUser} />}
+        <div style={{ padding: "20px" }}>
+          <AppRoutes user={user} setUser={setUser} />
+        </div>
+      </div>
     </div>
   );
 }
